@@ -1,0 +1,77 @@
+/* ============================================================================
+   FOOD OUTLAWS (@atfols) — TOKENS
+   Noir, blanc, un seul accent jaune.
+   Anton · Barlow Condensed (italique) · Space Grotesk · Roboto Mono
+   Grille 8 pt : 4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64 / 80 / 96 / 128 px
+   ========================================================================== */
+
+:root {
+  /* Noirs */
+  --black: #050505;
+  --bg: #050505;
+  --bg-soft: #0c0c0c;
+  --bg-raised: #141414;
+
+  /* Blancs */
+  --white: #f4f1e8;
+  --white-pure: #ffffff;
+  --muted: #a8a59c;
+  --muted-dim: #7a776f;
+
+  /* Accent unique : jaune */
+  --yellow: #ffd60a;
+  --yellow-hot: #ffe24a;
+  --yellow-deep: #e0b400;
+
+  /* Filets */
+  --line: rgba(244, 241, 232, 0.14);
+  --line-strong: rgba(244, 241, 232, 0.34);
+  --line-dark: rgba(5, 5, 5, 0.16);
+
+  /* Typographie */
+  --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --font-condensed: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --text-hero: clamp(4.25rem, 11.5vw, 10rem);
+  --text-h2: clamp(2.75rem, 7vw, 6.25rem);
+  --text-h3: clamp(1.75rem, 3vw, 2.75rem);
+  --text-price: clamp(1.6rem, 2.2vw, 2.25rem);
+  --text-lead: clamp(1.05rem, 1.3vw, 1.25rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+
+  /* Grille 8 pt */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 40px;
+  --s-8: 48px;
+  --s-9: 64px;
+  --s-10: 80px;
+  --s-12: 96px;
+  --s-16: 128px;
+
+  /* Mise en page */
+  --container-max: 1360px;
+  --gutter: clamp(1.5rem, 4vw, 3.5rem);
+  --section-pad: clamp(4.5rem, 9vw, 8.5rem);
+  --header-h: 64px;
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 180ms;
+  --dur-med: 380ms;
+  --dur-slow: 720ms;
+
+  /* Couches */
+  --z-header: 50;
+  --z-mascot: 70;
+  --z-top: 90;
+}
