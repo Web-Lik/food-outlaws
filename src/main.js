@@ -317,7 +317,14 @@ function tacos450Template() {
           ${TACOS_450.items.map((item, i) => priceRowTemplate(item, i)).join('')}
         </ol>
         <div class="tacos-photos">
-          <div class="tacos-photos__row">
+          <figure class="shot reveal tacos-photos__merguez">
+        <img src="./images/merguez.jpg" alt="Tacos français Food Outlaws coupé en deux : tortilla dorée grillée, fromage fondu, merguez et frites, servi sur son papier." width="832" height="1248" loading="lazy" style="object-position:50% 42%" />
+        <figcaption class="shot__cap">
+          <span class="shot__name">Tacos français</span>
+          <span class="shot__price">sur commande <small>DH</small></span>
+        </figcaption>
+      </figure>
+      <div class="tacos-photos__row">
             ${shots
               .map(
                 (item) => `
@@ -466,25 +473,34 @@ function sidesTemplate() {
         'Les à-côtés <em>qui font du bien.</em>',
         'À partager, ou pas. Choisis ta taille : chaque côté a son prix par portion.',
       )}
-      <div class="sides-grid" data-stagger>
-        ${SIDES.map(
-          (side) => `
-        <article class="side reveal">
-          <h3 class="side__name">${escapeHtml(side.name)}</h3>
-          <ul class="side__tiers" role="list">
-            ${side.tiers
-              .map(
-                (tier) => `
-            <li>
-              <span class="side__qty">${escapeHtml(tier.qty)}</span>
-              <span class="side__dots" aria-hidden="true"></span>
-              <span class="side__price"><strong>${tier.price}</strong> DH</span>
-            </li>`,
-              )
-              .join('')}
-          </ul>
-        </article>`,
-        ).join('')}
+      <div class="sides-layout">
+        <figure class="sides-poster reveal">
+          <img src="./images/guilty-sides-poster.png" alt="Affiche Food Outlaws : Guilty Sides." width="500" height="347" loading="lazy" />
+          <figcaption class="poster-card__cap">Affiche du resto · <span>Guilty Sides</span></figcaption>
+        </figure>
+        <figure class="sides-photo reveal">
+          <img src="./images/sides.jpg" alt="Sides Food Outlaws : tenders croustillants, mozza sticks et nuggets, oignons et frites, dans des contenants sombres." width="832" height="1248" loading="lazy" style="object-position:50% 30%" />
+        </figure>
+        <div class="sides-grid" data-stagger>
+          ${SIDES.map(
+            (side) => `
+          <article class="side reveal">
+            <h3 class="side__name">${escapeHtml(side.name)}</h3>
+            <ul class="side__tiers" role="list">
+              ${side.tiers
+                .map(
+                  (tier) => `
+              <li>
+                <span class="side__qty">${escapeHtml(tier.qty)}</span>
+                <span class="side__dots" aria-hidden="true"></span>
+                <span class="side__price"><strong>${tier.price}</strong> DH</span>
+              </li>`,
+                )
+                .join('')}
+            </ul>
+          </article>`,
+          ).join('')}
+        </div>
       </div>
     </div>
   </section>`;
@@ -539,6 +555,9 @@ function stelTemplate() {
   return `
   <section class="stel" id="stel" aria-labelledby="stel-title">
     <div class="wrap stel__inner">
+      <figure class="stel-photo reveal">
+        <img src="./images/stel.jpg" alt="Stel Chicken Food Outlaws : poche blanche de poulet frit, frites et coca-cola sur plateau sombre." width="832" height="1248" loading="lazy" style="object-position:50% 35%" />
+      </figure>
       <div class="stel__copy reveal">
         <p class="kicker kicker--dark"><span class="kicker__num">07</span>Stel Chicken · À partager</p>
         <h2 class="stel__title" id="stel-title">Stel <em>Chicken</em></h2>
@@ -570,11 +589,17 @@ function extrasTemplate() {
           <h3 class="extra-block__title">${escapeHtml(BOWLS.title)}</h3>
           <p class="extra-block__line">${escapeHtml(BOWLS.line)}</p>
           <p class="extra-block__desc">${escapeHtml(BOWLS.desc)}</p>
+          <figure class="extra-photo reveal">
+            <img src="./images/bowl.jpg" alt="Bowl Food Outlaws : salade avec frites et pieces de poulet panés, recouverte d'une sauce fromagère jaune." width="768" height="1024" loading="lazy" />
+          </figure>
           <p class="extra-block__note">${escapeHtml(BOWLS.note)}</p>
         </article>
         <article class="extra-block reveal">
           <h3 class="extra-block__title">${escapeHtml(DESSERTS.title)}</h3>
           ${DESSERTS.items.map((item) => `<p class="extra-block__line">${escapeHtml(item)}</p>`).join('')}
+          <figure class="extra-photo reveal">
+            <img src="./images/flan.jpg" alt="Flan vénézuélien Food Outlaws : portion triangulaire de flan caramélisé dans un contenant triangulaire sombre." width="768" height="1024" loading="lazy" />
+          </figure>
           <p class="extra-block__note">${escapeHtml(DESSERTS.note)}</p>
         </article>
         <article class="extra-block extra-block--drinks reveal">
