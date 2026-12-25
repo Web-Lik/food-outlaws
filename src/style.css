@@ -1674,6 +1674,7 @@ section[id] {
   display: flex;
   align-items: baseline;
   gap: var(--s-2);
+  line-height: 1;
 }
 
 .side__qty {
@@ -1709,6 +1710,48 @@ section[id] {
   font-size: 1.55rem;
   letter-spacing: 0.01em;
   color: var(--yellow);
+}
+
+/* Bureau large : l'affiche, la photo et la grille des prix forment un seul
+   bloc sur une seule hauteur d'écran. L'ordre mobile reste affiche, photo,
+   prix. */
+@media (min-width: 1200px) {
+  #sides.section {
+    padding-block: var(--s-7);
+  }
+
+  #sides .section-head {
+    margin-bottom: var(--s-5);
+  }
+
+  .sides-layout {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr);
+    align-items: center;
+    column-gap: var(--s-8);
+    row-gap: 0;
+  }
+
+  .sides-photo {
+    justify-self: center;
+  }
+
+  .sides-photo img {
+    max-height: min(540px, calc(100svh - 340px));
+  }
+
+  .sides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4) var(--s-6);
+  }
+
+  .side {
+    padding-top: var(--s-3);
+  }
+
+  .side__name {
+    margin-bottom: var(--s-3);
+    font-size: clamp(1.35rem, 1.7vw, 1.65rem);
+  }
 }
 
 /* ----------------------------------------------------------------------------
