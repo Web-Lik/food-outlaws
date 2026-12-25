@@ -4,7 +4,6 @@
    ========================================================================== */
 
 import '@fontsource/anton/latin-400.css';
-import '@fontsource/barlow-condensed/latin-500.css';
 import '@fontsource/barlow-condensed/latin-600.css';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/barlow-condensed/latin-800.css';
@@ -49,6 +48,14 @@ const year = new Date().getFullYear();
 /* Liens WhatsApp pré-remplis */
 const waOrder = BRAND.wa(WA_MESSAGES.order);
 const waStel = BRAND.wa(WA_MESSAGES.stel);
+
+/* Bouton agence Web Lik (même bouton que le modèle KORA CLUB) */
+const WEBLIK = {
+  whatsapp: '212619529213',
+  label: 'Tu veux un site comme ça ?',
+  message: "Bonjour Web Lik, j'ai vu le site démo Food Outlaws et je veux un site comme ça.",
+};
+const waWeblik = `https://wa.me/${WEBLIK.whatsapp}?text=${encodeURIComponent(WEBLIK.message)}`;
 
 /* Échappe le texte avant injection dans le HTML */
 function escapeHtml(value = '') {
@@ -475,7 +482,7 @@ function sidesTemplate() {
       )}
       <div class="sides-layout">
         <figure class="sides-poster reveal">
-          <img src="./images/guilty-sides-poster.png" alt="Affiche Food Outlaws : Guilty Sides." width="500" height="347" loading="lazy" />
+          <img src="./images/guilty-sides-poster.png" alt="Affiche Food Outlaws : Guilty Sides." width="493" height="282" loading="lazy" />
           <figcaption class="poster-card__cap">Affiche du resto · <span>Guilty Sides</span></figcaption>
         </figure>
         <figure class="sides-photo reveal">
@@ -590,7 +597,7 @@ function extrasTemplate() {
           <p class="extra-block__line">${escapeHtml(BOWLS.line)}</p>
           <p class="extra-block__desc">${escapeHtml(BOWLS.desc)}</p>
           <figure class="extra-photo reveal">
-            <img src="./images/bowl.jpg" alt="Bowl Food Outlaws : salade avec frites et pieces de poulet panés, recouverte d'une sauce fromagère jaune." width="768" height="1024" loading="lazy" />
+            <img src="./images/bowl.jpg" alt="Bowl Food Outlaws : salade avec frites et pièces de poulet panées, recouverte d'une sauce fromagère jaune." width="832" height="1248" loading="lazy" />
           </figure>
           <p class="extra-block__note">${escapeHtml(BOWLS.note)}</p>
         </article>
@@ -598,7 +605,7 @@ function extrasTemplate() {
           <h3 class="extra-block__title">${escapeHtml(DESSERTS.title)}</h3>
           ${DESSERTS.items.map((item) => `<p class="extra-block__line">${escapeHtml(item)}</p>`).join('')}
           <figure class="extra-photo reveal">
-            <img src="./images/flan.jpg" alt="Flan vénézuélien Food Outlaws : portion triangulaire de flan caramélisé dans un contenant triangulaire sombre." width="768" height="1024" loading="lazy" />
+            <img src="./images/flan.jpg" alt="Flan vénézuélien Food Outlaws : portion triangulaire de flan caramélisé dans un contenant triangulaire sombre." width="832" height="1248" loading="lazy" />
           </figure>
           <p class="extra-block__note">${escapeHtml(DESSERTS.note)}</p>
         </article>
@@ -707,7 +714,11 @@ function buildApp() {
     ${extrasTemplate()}
     ${infosTemplate()}
   </main>
-  ${footerTemplate()}`;
+  ${footerTemplate()}
+  <a class="agency" id="agencyBtn" href="${waWeblik}" target="_blank" rel="noopener">
+    <span class="agency__dot" aria-hidden="true"></span>
+    <span>${WEBLIK.label}</span>
+  </a>`;
 }
 
 /* ============================================================================

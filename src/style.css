@@ -706,11 +706,11 @@ section[id] {
 }
 
 .kicker--dark .kicker__num {
-  color: rgba(5, 5, 5, 0.55);
+  color: rgba(5, 5, 5, 0.72);
 }
 
 .kicker--dark .kicker__num::after {
-  color: rgba(5, 5, 5, 0.4);
+  color: rgba(5, 5, 5, 0.64);
 }
 
 .section-title {
@@ -1620,6 +1620,25 @@ section[id] {
 /* ----------------------------------------------------------------------------
    12. GUILTY SIDES
    -------------------------------------------------------------------------- */
+.sides-layout {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.sides-poster,
+.sides-photo {
+  max-width: 100%;
+  justify-self: start;
+}
+
+/* Photo entière, contenue dans une seule hauteur d'écran (ratio 2:3 gardé) */
+.sides-photo img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(720px, calc(100svh - var(--header-h) - var(--s-4)));
+}
+
 .sides-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2439,6 +2458,11 @@ section[id] {
 }
 
 @media (max-width: 640px) {
+  /* Laisse la place à la pastille Web Lik sous le texte légal du pied de page */
+  .site-footer {
+    padding-bottom: 104px;
+  }
+
   .btn--header {
     padding: 8px 12px;
     font-size: 1.05rem;
@@ -2472,6 +2496,10 @@ section[id] {
     margin-left: 0;
     width: 100%;
     text-align: left;
+  }
+
+  .sides-layout {
+    gap: var(--s-6);
   }
 
   .sides-grid {
@@ -2530,6 +2558,72 @@ section[id] {
 @media (max-width: 359px) {
   .hero__title {
     font-size: 3.75rem;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   20b. BOUTON AGENCE WEB LIK
+   Même bouton que le modèle KORA CLUB : une pastille flottante indépendante,
+   toujours visible, du premier au dernier pixel de la page. Fixe en bas,
+   côté début (gauche en LTR, droite en RTL). Texte noir sur jaune.
+   Cible tactile 48 px.
+   -------------------------------------------------------------------------- */
+.agency {
+  position: fixed;
+  z-index: 70;
+  /* 16 px sous la pastille + 32 px de marge de sécurité : la pastille
+     ne recouvre pas le bouton d'envoi du composeur à 390 px. */
+  inset-block-end: 48px;
+  inset-inline-start: var(--s-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  max-width: calc(100vw - 2 * var(--s-4));
+  padding: 0 var(--s-5);
+  border: 2px solid var(--black);
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--black);
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  transition: background-color var(--dur-fast) linear;
+}
+
+.agency:hover {
+  background: var(--yellow-hot);
+}
+
+.agency:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 5px var(--black),
+    0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+.agency__dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--black);
+}
+
+html[dir='rtl'] .agency {
+  letter-spacing: 0;
+}
+
+@media (max-width: 420px) {
+  .agency {
+    padding: 0 var(--s-4);
   }
 }
 
