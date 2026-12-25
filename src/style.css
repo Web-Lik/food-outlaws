@@ -1178,7 +1178,8 @@ section[id] {
 .shot {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 3 / 4;
+  /* Même ratio que les photos (832 × 1248) : la nourriture n'est pas coupée. */
+  aspect-ratio: 2 / 3;
   background: var(--bg-raised);
   border: 1px solid var(--line);
 }
@@ -1712,48 +1713,6 @@ section[id] {
   color: var(--yellow);
 }
 
-/* Bureau large : l'affiche, la photo et la grille des prix forment un seul
-   bloc sur une seule hauteur d'écran. L'ordre mobile reste affiche, photo,
-   prix. */
-@media (min-width: 1200px) {
-  #sides.section {
-    padding-block: var(--s-7);
-  }
-
-  #sides .section-head {
-    margin-bottom: var(--s-5);
-  }
-
-  .sides-layout {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr);
-    align-items: center;
-    column-gap: var(--s-8);
-    row-gap: 0;
-  }
-
-  .sides-photo {
-    justify-self: center;
-  }
-
-  .sides-photo img {
-    max-height: min(540px, calc(100svh - 340px));
-  }
-
-  .sides-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-4) var(--s-6);
-  }
-
-  .side {
-    padding-top: var(--s-3);
-  }
-
-  .side__name {
-    margin-bottom: var(--s-3);
-    font-size: clamp(1.35rem, 1.7vw, 1.65rem);
-  }
-}
-
 /* ----------------------------------------------------------------------------
    13. BANDE PHOTO (original.jpg)
    -------------------------------------------------------------------------- */
@@ -1903,6 +1862,15 @@ section[id] {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: var(--s-8);
   align-items: center;
+}
+
+/* Photo entière, contenue sur tablette (ratio 2:3 gardé) */
+.stel-photo img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 660px;
+  margin-inline: auto;
 }
 
 .stel__copy {
@@ -2344,6 +2312,216 @@ section[id] {
 }
 
 /* ----------------------------------------------------------------------------
+   18b. COMPOSITION BUREAU LARGE (≥ 1200 px)
+   Un seul bloc par section : colonnes de hauteurs proches, photos entières
+   (ratio 2:3), aucun vide latéral. En dessous de 1200 px, les sections
+   restent empilées.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1200px) {
+  /* 03 — Tacos 450 gr : liste puis affiche à gauche, photos à droite. */
+  .tacos-photos {
+    display: contents;
+  }
+
+  .tacos-layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--s-8);
+    row-gap: var(--s-6);
+    align-items: start;
+  }
+
+  .tacos-layout > .price-list {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .tacos-photos .tacos-photos__merguez {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .tacos-photos .tacos-photos__row {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .tacos-photos .poster-card {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: 440px;
+    margin-top: var(--s-2);
+    justify-self: start;
+    align-self: start;
+  }
+
+  /* 04 — Composeur : étapes à gauche, ticket collant puis affiche à droite. */
+  .composer__layout {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: var(--s-8);
+    row-gap: var(--s-6);
+    align-items: start;
+  }
+
+  .builder {
+    display: contents;
+  }
+
+  .builder > .step {
+    grid-column: 1;
+  }
+
+  .composer__layout > .ticket {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+  }
+
+  .builder > .poster-card--builder {
+    grid-column: 2;
+    grid-row: 4;
+    max-width: 100%;
+    margin-top: 0;
+    justify-self: start;
+    align-self: center;
+  }
+
+  /* 05 — Guilty sides : affiche, photo et prix sur une seule rangée.
+     La colonne photo prend la largeur de la photo (ratio 2:3, entière) et
+     sa hauteur est calculée pour que la section tienne sous 900 px. */
+  #sides.section {
+    padding-block: var(--s-7);
+  }
+
+  #sides .section-head {
+    margin-bottom: var(--s-5);
+  }
+
+  .sides-layout {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--s-7);
+    row-gap: 0;
+  }
+
+  .sides-photo {
+    justify-self: center;
+  }
+
+  .sides-photo img {
+    max-height: min(624px, calc(100svh - 276px));
+  }
+
+  .sides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4) var(--s-6);
+  }
+
+  .side {
+    padding-top: var(--s-3);
+  }
+
+  .side__name {
+    margin-bottom: var(--s-3);
+    font-size: clamp(1.35rem, 1.7vw, 1.65rem);
+  }
+
+  /* 06 — Loaded fries : tient sur un écran. */
+  #loaded.section {
+    padding-block: var(--s-9);
+  }
+
+  /* 07 — Stel Chicken : photo à gauche, texte et carte prix à droite. */
+  #stel.stel {
+    padding-block: var(--s-8);
+  }
+
+  .stel__inner {
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+    grid-template-areas:
+      'photo copy'
+      'photo card';
+    column-gap: var(--s-8);
+    row-gap: var(--s-6);
+    align-items: center;
+  }
+
+  .stel-photo {
+    grid-area: photo;
+    align-self: center;
+    justify-self: start;
+  }
+
+  .stel-photo img {
+    width: 100%;
+    max-height: none;
+    margin-inline: 0;
+  }
+
+  .stel__copy {
+    grid-area: copy;
+    align-self: end;
+  }
+
+  .stel__card {
+    grid-area: card;
+    align-self: start;
+  }
+
+  /* 08 — Bowls, desserts & boissons : deux blocs photo + rangée boissons. */
+  #douceurs.section {
+    padding-block: var(--s-7);
+  }
+
+  #douceurs .section-head {
+    margin-bottom: var(--s-6);
+  }
+
+  .extras-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5) var(--s-6);
+    align-items: start;
+  }
+
+  .extra-block {
+    grid-template-columns: 360px minmax(0, 1fr);
+    column-gap: var(--s-6);
+    align-content: start;
+  }
+
+  .extra-block > :not(.extra-photo) {
+    grid-column: 2;
+  }
+
+  .extra-photo {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    max-width: 360px;
+  }
+
+  .extra-photo img {
+    width: 100%;
+  }
+
+  .extra-block--drinks {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-5);
+  }
+
+  .extra-block--drinks .extra-block__title {
+    margin-bottom: 0;
+  }
+
+  .extra-block--drinks .drinks {
+    margin-top: 0;
+    margin-left: auto;
+    justify-content: flex-end;
+  }
+}
+
+/* ----------------------------------------------------------------------------
    19. RÉVÉLATIONS AU SCROLL (activées seulement si mouvement autorisé)
    -------------------------------------------------------------------------- */
 .has-motion .reveal {
@@ -2438,6 +2616,37 @@ section[id] {
 
   .sides-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Tablette : affiche sur toute la largeur, photo centrée et plafonnée */
+  .sides-poster {
+    width: 100%;
+  }
+
+  .sides-poster img {
+    width: 100%;
+  }
+
+  .sides-photo {
+    justify-self: center;
+  }
+
+  .sides-photo img {
+    max-height: min(640px, 80svh);
+  }
+
+  .tacos-photos__merguez {
+    width: min(100%, 420px);
+    justify-self: center;
+  }
+
+  /* Tablette : deux colonnes au lieu de trois pour les douceurs */
+  .extras-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .extra-block--drinks {
+    grid-column: 1 / -1;
   }
 
   .ticket__box {
